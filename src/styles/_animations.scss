@@ -1,0 +1,78 @@
+// ── Keyframe definitions ───────────────────────────────────
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position:   0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position:   0% 50%; }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+
+@keyframes ping-once {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+// ── Utility animation classes ──────────────────────────────
+// Each class maps to exactly one keyframe — no duplication.
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease both;
+}
+
+// Supports --delay CSS custom property for stagger
+.animate-slideUp {
+  animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s ease both;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.25s ease both;
+}
+
+// GPU-promoted float animation
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+// ── Stagger helper ─────────────────────────────────────────
+// Applied on a parent — children get sequential animation delays.
+.stagger-children {
+  > *:nth-child(1) { animation-delay:   0ms; }
+  > *:nth-child(2) { animation-delay:  80ms; }
+  > *:nth-child(3) { animation-delay: 160ms; }
+  > *:nth-child(4) { animation-delay: 240ms; }
+}

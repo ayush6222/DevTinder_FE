@@ -1,0 +1,66 @@
+// ── Reset & base rules ────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ── Focus-visible (accessibility) ─────────────────────────
+:focus-visible {
+  outline: 2px solid oklch(var(--p));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+// Remove focus ring only for mouse — keep for keyboard
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+input, textarea, select {
+  outline: none;
+  &:focus-visible { outline: none; } // Tailwind/DaisyUI handles input focus ring
+}
+
+// ── Smooth transitions on interactive elements ─────────────
+a, button {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+// ── Custom scrollbar ───────────────────────────────────────
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--bc) / 0.15);
+  border-radius: 999px;
+
+  &:hover { background: oklch(var(--bc) / 0.3); }
+}
+
+// ── Skip link (screen-reader / keyboard navigation) ────────
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: oklch(var(--p));
+  color: oklch(var(--pc));
+  border-radius: 0 0 8px 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus { top: 0; }
+}
