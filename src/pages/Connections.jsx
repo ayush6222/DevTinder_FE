@@ -5,9 +5,7 @@ import axiosInstance from "../utils/axios";
 import { getPhotoUrl, getInitials } from "../utils/helpers";
 import LoadingScreen from "../components/ui/LoadingScreen";
 import EmptyState from "../components/ui/EmptyState";
-import Avatar from "../components/ui/Avatar";
 
-// ── Request card ───────────────────────────────────────────
 const RequestCard = memo(function RequestCard({ req, onReview }) {
   const sender = req.senderId;
   const photo  = getPhotoUrl(sender?.photoUrl);
@@ -17,7 +15,6 @@ const RequestCard = memo(function RequestCard({ req, onReview }) {
     async (status) => {
       setBusy(true);
       await onReview(req._id, status);
-      // parent removes card from list; no need to reset busy
     },
     [req._id, onReview]
   );
@@ -28,7 +25,6 @@ const RequestCard = memo(function RequestCard({ req, onReview }) {
       aria-label={`Connection request from ${sender?.firstName} ${sender?.lastName}`}
     >
       <div className="flex items-center gap-4 p-4">
-        {/* Avatar */}
         <div className="shrink-0">
           {photo ? (
             <div className="w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-base-300 group-hover:ring-primary/30 transition-all">
@@ -49,7 +45,6 @@ const RequestCard = memo(function RequestCard({ req, onReview }) {
           )}
         </div>
 
-        {/* Info */}
         <div className="flex-1 min-w-0">
           <p className="font-bold truncate">
             {sender?.firstName} {sender?.lastName}
@@ -84,7 +79,6 @@ const RequestCard = memo(function RequestCard({ req, onReview }) {
           )}
         </div>
 
-        {/* Accept / Reject */}
         <div className="flex flex-col gap-2 shrink-0" role="group" aria-label="Request actions">
           <button
             onClick={() => handleAction("accepted")}
@@ -114,20 +108,20 @@ const RequestCard = memo(function RequestCard({ req, onReview }) {
   );
 });
 
-// ── Main ───────────────────────────────────────────────────
 export default function Connections() {
   const [requests, setRequests] = useState([]);
   const [loading,  setLoading]  = useState(true);
 
   useEffect(() => {
+    let mounted = true;
     axiosInstance
       .get("/recievedConnectionRequests")
-      .then((res) => setRequests(res.data.data || []))
-      .catch(() => toast.error("Failed to load requests."))
-      .finally(() => setLoading(false));
+      .then((res) => { if (mounted) setRequests(res.data.data || []); })
+      .catch(() => { if (mounted) toast.error("Failed to load requests."); })
+      .finally(() => { if (mounted) setLoading(false); });
+    return () => { mounted = false; };
   }, []);
 
-  // Stable callback passed to each RequestCard via memo
   const handleReview = useCallback(async (requestId, status) => {
     try {
       await axiosInstance.post(`/request/review/${status}/${requestId}`);
@@ -149,7 +143,6 @@ export default function Connections() {
     <div className="min-h-[calc(100vh-56px)] bg-base-100 py-8 px-4 pb-24 sm:pb-8">
       <div className="max-w-xl mx-auto">
 
-        {/* Header */}
         <div className="flex items-center gap-3 mb-6 animate-slideDown">
           <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center shadow-sm" aria-hidden="true">
             <Inbox className="w-5 h-5 text-primary" />
@@ -162,7 +155,6 @@ export default function Connections() {
           </div>
         </div>
 
-        {/* Empty state */}
         {requests.length === 0 && (
           <EmptyState
             icon={<UserCheck className="w-10 h-10 text-base-content/15" aria-hidden="true" />}
@@ -171,7 +163,6 @@ export default function Connections() {
           />
         )}
 
-        {/* Cards */}
         <div className="space-y-3" role="feed" aria-label="Incoming connection requests" aria-busy={loading}>
           {requests.map((req) => (
             <RequestCard key={req._id} req={req} onReview={handleReview} />

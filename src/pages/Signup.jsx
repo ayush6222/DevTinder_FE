@@ -13,12 +13,12 @@ export default function Signup() {
     firstName: "", lastName: "", emailId: "",
     password: "", age: "", gender: "", shortDesc: "",
   });
-  const [skills,      setSkills]      = useState([]);
-  const [photo,       setPhoto]       = useState(null);
+  const [skills,       setSkills]       = useState([]);
+  const [photo,        setPhoto]        = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
-  const [showPw,      setShowPw]      = useState(false);
-  const [loading,     setLoading]     = useState(false);
-  const fileRef = useRef();
+  const [showPw,       setShowPw]       = useState(false);
+  const [loading,      setLoading]      = useState(false);
+  const fileRef     = useRef();
   const { setUser } = useAuth();
   const navigate    = useNavigate();
 
@@ -36,7 +36,6 @@ export default function Signup() {
 
   const togglePw = useCallback(() => setShowPw((p) => !p), []);
 
-  // Stable callback for SkillInput — won't cause it to re-render
   const handleSkillsChange = useCallback((s) => setSkills(s), []);
 
   const handleSubmit = useCallback(
@@ -69,14 +68,12 @@ export default function Signup() {
 
   return (
     <div className="min-h-[calc(100vh-56px)] bg-base-100 flex items-center justify-center px-4 py-10 pb-20 sm:pb-10">
-      {/* Background blobs — GPU composited */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="blob absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
         <div className="blob absolute bottom-0 left-0 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
       </div>
 
       <div className="w-full max-w-lg animate-slideUp relative z-10">
-        {/* Logo */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex mb-3" aria-label="StackMate home">
             <Logo size="md" />
@@ -88,7 +85,6 @@ export default function Signup() {
         <div className="bg-base-200 border border-base-300 rounded-3xl shadow-2xl p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
 
-            {/* Photo upload */}
             <div className="flex flex-col items-center gap-2">
               <button
                 type="button"
@@ -120,7 +116,6 @@ export default function Signup() {
               />
             </div>
 
-            {/* Name row */}
             <div className="grid grid-cols-2 gap-3">
               <FormField label="First Name" htmlFor="signup-firstname" required>
                 <input
@@ -173,7 +168,6 @@ export default function Signup() {
               </div>
             </FormField>
 
-            {/* Age + Gender */}
             <div className="grid grid-cols-2 gap-3">
               <FormField label="Age" htmlFor="signup-age" required>
                 <input

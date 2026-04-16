@@ -1,13 +1,5 @@
 import { memo } from "react";
 
-/**
- * Generic empty / zero-data state.
- * Props:
- *   icon        — ReactNode (icon element)
- *   title       — string
- *   description — string (optional)
- *   action      — ReactNode (optional CTA button)
- */
 const EmptyState = memo(function EmptyState({
   icon,
   title,

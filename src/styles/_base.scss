@@ -1,4 +1,3 @@
-// ── Reset & base rules ────────────────────────────────────
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -14,31 +13,27 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-// ── Focus-visible (accessibility) ─────────────────────────
 :focus-visible {
   outline: 2px solid oklch(var(--p));
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-// Remove focus ring only for mouse — keep for keyboard
 :focus:not(:focus-visible) {
   outline: none;
 }
 
 input, textarea, select {
   outline: none;
-  &:focus-visible { outline: none; } // Tailwind/DaisyUI handles input focus ring
+  &:focus-visible { outline: none; }
 }
 
-// ── Smooth transitions on interactive elements ─────────────
 a, button {
   transition-property: color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: 150ms;
   transition-timing-function: ease;
 }
 
-// ── Custom scrollbar ───────────────────────────────────────
 ::-webkit-scrollbar       { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
@@ -48,7 +43,6 @@ a, button {
   &:hover { background: oklch(var(--bc) / 0.3); }
 }
 
-// ── Skip link (screen-reader / keyboard navigation) ────────
 .skip-link {
   position: absolute;
   top: -100%;

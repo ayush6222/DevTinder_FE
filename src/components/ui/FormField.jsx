@@ -1,9 +1,5 @@
 import { memo } from "react";
 
-/**
- * Reusable form field wrapper.
- * Renders a label (linked to `htmlFor`) + optional right-side hint + children.
- */
 const FormField = memo(function FormField({
   label,
   htmlFor,

@@ -8,11 +8,11 @@ import Logo from "../components/ui/Logo";
 import FormField from "../components/ui/FormField";
 
 export default function Login() {
-  const [form, setForm]     = useState({ emailId: "", password: "" });
-  const [showPw, setShowPw] = useState(false);
+  const [form,    setForm]    = useState({ emailId: "", password: "" });
+  const [showPw,  setShowPw]  = useState(false);
   const [loading, setLoading] = useState(false);
   const { setUser } = useAuth();
-  const navigate = useNavigate();
+  const navigate    = useNavigate();
 
   const handleChange = useCallback(
     (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value })),
@@ -42,14 +42,12 @@ export default function Login() {
 
   return (
     <div className="min-h-[calc(100vh-56px)] bg-base-100 flex items-center justify-center px-4 py-10">
-      {/* Background blobs — GPU composited */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <div className="blob absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
         <div className="blob absolute -bottom-40 -left-40 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
       </div>
 
       <div className="w-full max-w-sm animate-slideUp relative z-10">
-        {/* Logo */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex mb-4" aria-label="StackMate home">
             <Logo size="lg" />
@@ -58,7 +56,6 @@ export default function Login() {
           <p className="text-sm text-base-content/50 mt-1">Sign in to continue discovering developers</p>
         </div>
 
-        {/* Card */}
         <div className="bg-base-200 border border-base-300 rounded-3xl shadow-2xl p-7">
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
 

@@ -2,13 +2,6 @@ import { memo, useState, useCallback, useMemo, useId } from "react";
 import { X } from "lucide-react";
 import { SKILLS_LIST } from "../../constants";
 
-/**
- * Self-contained skill autocomplete input with tag display.
- * Props:
- *   skills    — string[]
- *   onChange  — (skills: string[]) => void   (wrap in useCallback in parent)
- *   maxSkills — number (default 10)
- */
 const SkillInput = memo(function SkillInput({
   skills,
   onChange,
@@ -98,11 +91,7 @@ const SkillInput = memo(function SkillInput({
       </div>
 
       {skills.length > 0 && (
-        <div
-          className="flex flex-wrap gap-2 mt-2"
-          role="group"
-          aria-label="Selected skills"
-        >
+        <div className="flex flex-wrap gap-2 mt-2" role="group" aria-label="Selected skills">
           {skills.map((s) => (
             <span
               key={s}

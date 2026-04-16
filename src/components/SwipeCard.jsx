@@ -1,34 +1,28 @@
-import { useState, useRef, useImperativeHandle, forwardRef, memo, useCallback } from "react";
+import { useState, useRef, useImperativeHandle, forwardRef, memo, useCallback, useEffect } from "react";
 
 const SWIPE_THRESHOLD = 80;
 const ROTATION_FACTOR = 0.12;
 
-/**
- * Drag-to-swipe card.
- * - forwardRef exposes `swipe(direction)` for button-triggered swipes.
- * - memo prevents re-renders when parent re-renders with the same props.
- * - useCallback on event handlers avoids recreating them on each render.
- */
 const SwipeCard = memo(
   forwardRef(function SwipeCard({ children, onSwipeLeft, onSwipeRight, style }, ref) {
-    const [offset, setOffset]   = useState({ x: 0, y: 0 });
+    const [offset,   setOffset]   = useState({ x: 0, y: 0 });
     const [dragging, setDragging] = useState(false);
-    const [gone, setGone]       = useState(false);
+    const [gone,     setGone]     = useState(false);
 
-    const startRef         = useRef({ x: 0, y: 0 });
-    const cardRef          = useRef(null);
-    const currentOffset    = useRef({ x: 0, y: 0 });
+    const startRef      = useRef({ x: 0, y: 0 });
+    const cardRef       = useRef(null);
+    const currentOffset = useRef({ x: 0, y: 0 });
+    const timeoutRef    = useRef(null);
+
+    useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
     const flyOff = useCallback(
       (direction, currentY = 0) => {
         if (gone) return;
-        const flyX =
-          direction === "right"
-            ? window.innerWidth + 300
-            : -(window.innerWidth + 300);
+        const flyX = direction === "right" ? window.innerWidth + 300 : -(window.innerWidth + 300);
         setGone(true);
         setOffset({ x: flyX, y: currentY - 30 });
-        setTimeout(() => {
+        timeoutRef.current = setTimeout(() => {
           if (direction === "right") onSwipeRight?.();
           else onSwipeLeft?.();
         }, 320);
@@ -67,11 +61,9 @@ const SwipeCard = memo(
       if (!dragging || gone) return;
       setDragging(false);
       const { x, y } = currentOffset.current;
-      if (x > SWIPE_THRESHOLD) {
-        flyOff("right", y);
-      } else if (x < -SWIPE_THRESHOLD) {
-        flyOff("left", y);
-      } else {
+      if (x > SWIPE_THRESHOLD)       flyOff("right", y);
+      else if (x < -SWIPE_THRESHOLD) flyOff("left",  y);
+      else {
         setOffset({ x: 0, y: 0 });
         currentOffset.current = { x: 0, y: 0 };
       }
@@ -102,7 +94,6 @@ const SwipeCard = memo(
           ...style,
         }}
       >
-        {/* LIKE indicator */}
         <div
           className="absolute top-7 left-5 z-20 pointer-events-none rotate-[-22deg]"
           style={{ opacity: likeOpacity }}
@@ -113,7 +104,6 @@ const SwipeCard = memo(
           </div>
         </div>
 
-        {/* NOPE indicator */}
         <div
           className="absolute top-7 right-5 z-20 pointer-events-none rotate-[22deg]"
           style={{ opacity: nopeOpacity }}

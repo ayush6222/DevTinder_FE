@@ -12,8 +12,6 @@ import Connections from "./pages/Connections";
 import Friends from "./pages/Friends";
 import LoadingScreen from "./components/ui/LoadingScreen";
 
-// ── Route guards ───────────────────────────────────────────
-
 const ProtectedRoute = memo(function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
   if (loading) return <LoadingScreen message="Checking session…" />;
@@ -22,11 +20,9 @@ const ProtectedRoute = memo(function ProtectedRoute({ children }) {
 
 const GuestRoute = memo(function GuestRoute({ children }) {
   const { user, loading } = useAuth();
-  if (loading) return children; // show page optimistically during load
+  if (loading) return children;
   return user ? <Navigate to="/feed" replace /> : children;
 });
-
-// ── Route tree ─────────────────────────────────────────────
 
 function AppRoutes() {
   return (
@@ -39,7 +35,7 @@ function AppRoutes() {
           <Route path="/signup"     element={<GuestRoute><Signup /></GuestRoute>} />
           <Route path="/feed"       element={<ProtectedRoute><Feed /></ProtectedRoute>} />
           <Route path="/profile"    element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-          <Route path="/friends"     element={<ProtectedRoute><Friends /></ProtectedRoute>} />
+          <Route path="/friends"    element={<ProtectedRoute><Friends /></ProtectedRoute>} />
           <Route path="/connections" element={<ProtectedRoute><Connections /></ProtectedRoute>} />
           <Route path="*"           element={<Navigate to="/" replace />} />
         </Routes>
@@ -47,8 +43,6 @@ function AppRoutes() {
     </div>
   );
 }
-
-// ── Root ───────────────────────────────────────────────────
 
 export default function App() {
   return (

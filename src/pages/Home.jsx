@@ -9,7 +9,6 @@ import { useAuth } from "../context/AuthContext";
 import { APP_DESCRIPTION } from "../constants";
 import Logo from "../components/ui/Logo";
 
-/* ── Static data (outside component — never recreated) ─── */
 const SAMPLE_DEVS = [
   {
     name: "Priya Sharma", age: 24, role: "Full Stack Developer",
@@ -66,7 +65,6 @@ const HOW_IT_WORKS = [
   { icon: Rocket,        step: "04", title: "Build Together",  desc: "Ship side projects, open-source tools, or your next startup together." },
 ];
 
-/* ── Floating chip ───────────────────────────────────── */
 const Chip = memo(function Chip({ icon: Icon, label, className = "" }) {
   return (
     <div
@@ -79,7 +77,6 @@ const Chip = memo(function Chip({ icon: Icon, label, className = "" }) {
   );
 });
 
-/* ── Primary CTA ─────────────────────────────────────── */
 const PrimaryBtn = memo(function PrimaryBtn({ to, children }) {
   return (
     <Link
@@ -96,7 +93,6 @@ const PrimaryBtn = memo(function PrimaryBtn({ to, children }) {
   );
 });
 
-/* ── Ghost CTA ───────────────────────────────────────── */
 const GhostBtn = memo(function GhostBtn({ to, children }) {
   return (
     <Link
@@ -110,7 +106,6 @@ const GhostBtn = memo(function GhostBtn({ to, children }) {
   );
 });
 
-/* ── Mock card (hero decoration) ─────────────────────── */
 const MockCard = memo(function MockCard({ dev, rotate, zIndex, translateX, translateY }) {
   return (
     <div
@@ -150,7 +145,6 @@ const MockCard = memo(function MockCard({ dev, rotate, zIndex, translateX, trans
   );
 });
 
-/* ── Developer card ───────────────────────────────────── */
 const DevCard = memo(function DevCard({ dev, delay }) {
   return (
     <div
@@ -200,7 +194,6 @@ const DevCard = memo(function DevCard({ dev, delay }) {
   );
 });
 
-/* ── Scroll-reveal hook ──────────────────────────────── */
 function useReveal() {
   const ref = useRef(null);
   useEffect(() => {
@@ -216,7 +209,6 @@ function useReveal() {
   return ref;
 }
 
-/* ── Main component ───────────────────────────────────── */
 export default function Home() {
   const { user } = useAuth();
   const statsRef    = useReveal();
@@ -228,20 +220,16 @@ export default function Home() {
   return (
     <div className="min-h-[calc(100vh-56px)] bg-base-100">
 
-      {/* ─── HERO ─────────────────────────────────────── */}
       <section
         className="relative flex flex-col lg:flex-row items-center justify-center text-center lg:text-left px-4 pt-16 pb-20 gap-12 overflow-hidden"
         aria-labelledby="hero-heading"
       >
-        {/* Dot grid */}
         <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
 
-        {/* Background blobs — GPU composited */}
         <div className="blob absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-gradient-to-br from-violet-600/12 to-indigo-600/8 blur-3xl pointer-events-none" aria-hidden="true" />
         <div className="blob absolute top-32 -left-24  w-72 h-72 rounded-full bg-pink-500/8  blur-3xl pointer-events-none" aria-hidden="true" />
         <div className="blob absolute top-32 -right-24 w-72 h-72 rounded-full bg-cyan-500/8  blur-3xl pointer-events-none" aria-hidden="true" />
 
-        {/* Floating chips */}
         <div className="absolute left-4 sm:left-10 top-24 hidden lg:flex flex-col gap-2.5 animate-float">
           <Chip icon={Code2}     label="TypeScript" />
           <Chip icon={GitBranch} label="Open Source" />
@@ -251,7 +239,6 @@ export default function Home() {
           <Chip icon={Star} label="4.9 ★ Rating" />
         </div>
 
-        {/* Text */}
         <div className="relative z-10 max-w-xl">
           <div className="animate-slideDown mb-6 flex justify-center lg:justify-start">
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
@@ -302,7 +289,6 @@ export default function Home() {
           )}
         </div>
 
-        {/* Card stack decoration */}
         <div className="relative hidden lg:flex items-center justify-center w-72 h-72 shrink-0" aria-hidden="true">
           <MockCard dev={SAMPLE_DEVS[2]} rotate={-6} zIndex={1} translateX={-20} translateY={10} />
           <MockCard dev={SAMPLE_DEVS[1]} rotate={3}  zIndex={2} translateX={20}  translateY={0} />
@@ -316,7 +302,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── STATS ────────────────────────────────────── */}
       <section
         ref={statsRef}
         className="reveal-section border-y border-base-300 bg-base-200/50 px-4 py-10"
@@ -335,7 +320,6 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* ─── HOW IT WORKS ─────────────────────────────── */}
       <section ref={howRef} className="reveal-section px-4 py-20" aria-labelledby="how-heading">
         <div className="text-center mb-12">
           <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Simple Process</p>
@@ -366,7 +350,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── COMMUNITY CARDS ──────────────────────────── */}
       <section ref={cardsRef} className="reveal-section bg-base-200/40 border-y border-base-300 px-4 py-20" aria-labelledby="community-heading">
         <div className="text-center mb-12">
           <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Community</p>
@@ -380,7 +363,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── FEATURES ─────────────────────────────────── */}
       <section ref={featuresRef} className="reveal-section px-4 py-20" aria-labelledby="features-heading">
         <div className="text-center mb-12">
           <p className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Why us</p>
@@ -404,7 +386,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CTA BANNER ───────────────────────────────── */}
       {!user && (
         <section ref={ctaRef} className="reveal-section px-4 pb-20" aria-labelledby="cta-heading">
           <div className="max-w-2xl mx-auto">
@@ -440,6 +421,12 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <footer className="border-t border-base-300 py-8 text-center">
+        <p className="text-sm text-base-content/40">
+          Made with ❤️ by <span className="font-semibold text-base-content/60">Ayush Jaiswal</span>
+        </p>
+      </footer>
     </div>
   );
 }

@@ -2,10 +2,6 @@ import { memo } from "react";
 import { Code2, Heart } from "lucide-react";
 import { APP_NAME } from "../../constants";
 
-/**
- * StackMate brand logo.
- * Memoized — only re-renders when `size` prop changes.
- */
 const SIZES = {
   sm: { icon: "w-5 h-5", heart: "w-3 h-3 -bottom-0.5 -right-0.5",   text: "text-lg" },
   md: { icon: "w-6 h-6", heart: "w-3.5 h-3.5 -bottom-1 -right-1",   text: "text-xl" },
@@ -21,9 +17,7 @@ const Logo = memo(function Logo({ size = "md" }) {
         <Code2 className={`${s.icon} text-primary`} />
         <Heart className={`absolute ${s.heart} text-error fill-error`} />
       </span>
-      <span
-        className={`font-extrabold ${s.text} bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight`}
-      >
+      <span className={`font-extrabold ${s.text} bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight`}>
         {APP_NAME}
       </span>
     </span>

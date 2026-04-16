@@ -11,7 +11,6 @@ import Avatar from "../components/ui/Avatar";
 import FormField from "../components/ui/FormField";
 import SkillInput from "../components/ui/SkillInput";
 
-// ── Accordion ──────────────────────────────────────────────
 const Accordion = memo(function Accordion({
   id, title, icon, colorClass = "text-primary", open, onToggle, children,
 }) {
@@ -57,19 +56,16 @@ const Accordion = memo(function Accordion({
   );
 });
 
-// ── Password field row ─────────────────────────────────────
 const PW_FIELDS = [
   { key: "old",     name: "oldPassword",     label: "Current Password",     autocomplete: "current-password" },
   { key: "new",     name: "newPassword",     label: "New Password",         autocomplete: "new-password" },
   { key: "confirm", name: "confirmPassword", label: "Confirm New Password", autocomplete: "new-password" },
 ];
 
-// ── Main ───────────────────────────────────────────────────
 export default function Profile() {
   const { user, setUser } = useAuth();
   const [openSection, setOpenSection] = useState(null);
 
-  // Edit form
   const [form, setForm] = useState({
     firstName: user?.firstName || "",
     lastName:  user?.lastName  || "",
@@ -81,7 +77,6 @@ export default function Profile() {
   const [saving,       setSaving]       = useState(false);
   const fileRef = useRef();
 
-  // Password form
   const [pw, setPw]             = useState({ oldPassword: "", newPassword: "", confirmPassword: "" });
   const [show, setShow]         = useState({ old: false, new: false, confirm: false });
   const [changingPw, setChangingPw] = useState(false);
@@ -109,7 +104,6 @@ export default function Profile() {
 
   const openFilePicker = useCallback(() => fileRef.current?.click(), []);
 
-  // Stable callback for SkillInput
   const handleSkillsChange = useCallback((s) => setSkills(s), []);
 
   const handleSave = useCallback(
@@ -173,7 +167,6 @@ export default function Profile() {
 
   const cancelSection = useCallback(() => setOpenSection(null), []);
 
-  // Password mismatch derived value
   const pwMismatch = useMemo(
     () => !!(pw.confirmPassword && pw.confirmPassword !== pw.newPassword),
     [pw.confirmPassword, pw.newPassword]
@@ -183,7 +176,6 @@ export default function Profile() {
     <div className="min-h-[calc(100vh-64px)] bg-base-100 py-6 px-4 pb-20 sm:pb-6">
       <div className="max-w-xl mx-auto space-y-4">
 
-        {/* ── Profile card ──────────────────────────────── */}
         <div className="card bg-base-200 border border-base-300 shadow-lg overflow-hidden animate-slideUp">
           <div className="h-28 bg-gradient-to-r from-primary/40 via-secondary/30 to-accent/30 relative" aria-hidden="true">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(120,80,255,0.3),transparent_70%)]" />
@@ -237,7 +229,6 @@ export default function Profile() {
           </div>
         </div>
 
-        {/* ── Edit Profile ──────────────────────────────── */}
         <Accordion
           id="accordion-edit"
           title="Edit Profile"
@@ -247,13 +238,10 @@ export default function Profile() {
           onToggle={() => toggle("edit")}
         >
           <form onSubmit={handleSave} className="space-y-5">
-            {/* Photo picker */}
-            <div
-              className="flex items-center gap-4 p-3 rounded-xl bg-base-200 cursor-pointer hover:bg-base-300 transition-colors group"
+            <button
+              type="button"
+              className="flex items-center gap-4 p-3 rounded-xl bg-base-200 cursor-pointer hover:bg-base-300 transition-colors group w-full text-left"
               onClick={openFilePicker}
-              onKeyDown={(e) => e.key === "Enter" && openFilePicker()}
-              role="button"
-              tabIndex={0}
               aria-label={photo ? "Photo ready — click to change" : "Click to change profile photo"}
             >
               <div className="relative shrink-0">
@@ -276,15 +264,15 @@ export default function Profile() {
                 </p>
                 <p className="text-xs text-base-content/40">JPG · PNG · WEBP · Max 5MB</p>
               </div>
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handlePhoto}
-                aria-label="Select profile photo"
-              />
-            </div>
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handlePhoto}
+              aria-label="Select profile photo"
+            />
 
             <div className="grid grid-cols-2 gap-3">
               <FormField label="First Name" htmlFor="edit-firstname">
@@ -328,7 +316,6 @@ export default function Profile() {
           </form>
         </Accordion>
 
-        {/* ── Change Password ────────────────────────────── */}
         <Accordion
           id="accordion-password"
           title="Change Password"

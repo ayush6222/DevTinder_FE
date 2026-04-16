@@ -1,5 +1,5 @@
 import { memo, useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { Users, Search, X, MapPin, Code2 } from "lucide-react";
+import { Users, Search, X } from "lucide-react";
 import toast from "react-hot-toast";
 import axiosInstance from "../utils/axios";
 import { getPhotoUrl, getInitials } from "../utils/helpers";
@@ -8,26 +8,6 @@ import EmptyState from "../components/ui/EmptyState";
 
 const PAGE_SIZE = 12;
 
-// ── Skeleton card ──────────────────────────────────────────
-const SkeletonCard = memo(function SkeletonCard() {
-  return (
-    <div className="rounded-3xl overflow-hidden border border-base-300 bg-base-200 animate-pulse">
-      <div className="h-24 bg-base-300" />
-      <div className="pt-10 px-5 pb-5 space-y-3">
-        <div className="h-4 bg-base-300 rounded-full w-2/3" />
-        <div className="h-3 bg-base-300 rounded-full w-1/2" />
-        <div className="h-3 bg-base-300 rounded-full w-full" />
-        <div className="flex gap-2">
-          <div className="h-5 bg-base-300 rounded-full w-16" />
-          <div className="h-5 bg-base-300 rounded-full w-14" />
-        </div>
-      </div>
-    </div>
-  );
-});
-
-// ── Friend card ────────────────────────────────────────────
-// Colors cycle through for avatar gradient backgrounds
 const GRAD_PAIRS = [
   ["#7c3aed", "#4f46e5"],
   ["#0ea5e9", "#0284c7"],
@@ -44,12 +24,10 @@ const FriendCard = memo(function FriendCard({ friend, index }) {
 
   return (
     <article className="group relative rounded-3xl overflow-hidden border border-base-300 bg-base-100 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-primary/20 transition-all duration-300">
-      {/* Cover gradient */}
       <div className="h-24 relative" style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}>
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="text-5xl font-black text-white/15 select-none" aria-hidden="true">{initials}</span>
         </div>
-        {/* Floating avatar */}
         <div className="absolute -bottom-6 left-4">
           {photo ? (
             <div className="w-12 h-12 rounded-2xl overflow-hidden ring-3 ring-base-100 shadow-lg">
@@ -71,7 +49,6 @@ const FriendCard = memo(function FriendCard({ friend, index }) {
             </div>
           )}
         </div>
-        {/* Online badge */}
         <div className="absolute top-2 right-3">
           <span className="flex items-center gap-1 text-[10px] font-bold text-white bg-success/80 backdrop-blur-sm px-2 py-0.5 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
@@ -115,7 +92,6 @@ const FriendCard = memo(function FriendCard({ friend, index }) {
         )}
       </div>
 
-      {/* Hover glow */}
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none rounded-3xl"
         style={{ background: `linear-gradient(135deg, ${from}08, transparent)` }}
@@ -125,19 +101,15 @@ const FriendCard = memo(function FriendCard({ friend, index }) {
   );
 });
 
-// ── Main page ──────────────────────────────────────────────
 export default function Friends() {
-  const [allFriends, setAllFriends]   = useState([]);    // full list from API
-  const [page,       setPage]         = useState(1);      // client-side page
-  const [hasMore,    setHasMore]      = useState(true);
-  const [loading,    setLoading]      = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [query,      setQuery]        = useState("");
+  const [allFriends, setAllFriends] = useState([]);
+  const [page,       setPage]       = useState(1);
+  const [hasMore,    setHasMore]    = useState(true);
+  const [loading,    setLoading]    = useState(true);
+  const [query,      setQuery]      = useState("");
 
-  const sentinelRef  = useRef(null);
-  const loadingRef   = useRef(false);        // prevent concurrent fetches
+  const sentinelRef = useRef(null);
 
-  // Fetch all friends once (API likely doesn't paginate)
   useEffect(() => {
     axiosInstance
       .get("/user/connections")
@@ -146,7 +118,6 @@ export default function Friends() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Filtered list based on search query
   const filtered = useMemo(() => {
     if (!query.trim()) return allFriends;
     const q = query.toLowerCase();
@@ -158,7 +129,6 @@ export default function Friends() {
     );
   }, [allFriends, query]);
 
-  // Paginated slice for display (infinite scroll)
   const displayed = useMemo(
     () => filtered.slice(0, page * PAGE_SIZE),
     [filtered, page]
@@ -166,25 +136,15 @@ export default function Friends() {
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
 
-  // Reset pagination when search changes
   useEffect(() => { setPage(1); setHasMore(true); }, [query]);
 
-  // Update hasMore when page or filtered changes
   useEffect(() => {
     setHasMore(page < totalPages);
   }, [page, totalPages]);
 
-  // Infinite scroll — load next page when sentinel enters viewport
   const loadMore = useCallback(() => {
-    if (loadingRef.current || !hasMore) return;
-    loadingRef.current = true;
-    setLoadingMore(true);
-    // Simulate async slice (data is already in memory)
-    setTimeout(() => {
-      setPage((p) => p + 1);
-      setLoadingMore(false);
-      loadingRef.current = false;
-    }, 300);
+    if (!hasMore) return;
+    setPage((p) => p + 1);
   }, [hasMore]);
 
   useEffect(() => {
@@ -200,14 +160,12 @@ export default function Friends() {
 
   const clearSearch = useCallback(() => setQuery(""), []);
 
-  /* ── Loading ─────────────────────────────────────────── */
   if (loading) return <LoadingScreen message="Loading your connections…" />;
 
   return (
     <div className="min-h-[calc(100vh-56px)] bg-base-100 py-6 px-4 pb-24 sm:pb-8">
       <div className="max-w-4xl mx-auto">
 
-        {/* ── Header ─────────────────────────────────── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 animate-slideDown">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-success/10 flex items-center justify-center shadow-sm" aria-hidden="true">
@@ -223,7 +181,6 @@ export default function Friends() {
             </div>
           </div>
 
-          {/* Search */}
           {allFriends.length > 0 && (
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-base-content/40 pointer-events-none" aria-hidden="true" />
@@ -248,7 +205,6 @@ export default function Friends() {
           )}
         </div>
 
-        {/* ── Empty states ───────────────────────────── */}
         {allFriends.length === 0 && (
           <EmptyState
             icon={<Users className="w-10 h-10 text-base-content/15" aria-hidden="true" />}
@@ -270,10 +226,8 @@ export default function Friends() {
           />
         )}
 
-        {/* ── Grid ───────────────────────────────────── */}
         {displayed.length > 0 && (
           <>
-            {/* Result count when searching */}
             {query && (
               <p className="text-xs text-base-content/40 mb-4" aria-live="polite">
                 {filtered.length} result{filtered.length !== 1 ? "s" : ""} for "{query}"
@@ -292,16 +246,6 @@ export default function Friends() {
               ))}
             </div>
 
-            {/* Skeleton cards while loading more */}
-            {loadingMore && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4" aria-hidden="true">
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <SkeletonCard key={i} />
-                ))}
-              </div>
-            )}
-
-            {/* Infinite scroll sentinel */}
             <div
               ref={sentinelRef}
               className="h-10 flex items-center justify-center mt-4"

@@ -6,8 +6,6 @@ import { Sun, Moon, LayoutGrid, User, Inbox, LogOut, Users } from "lucide-react"
 import Logo from "./ui/Logo";
 import Avatar from "./ui/Avatar";
 
-// ── Nav link definition ────────────────────────────────────
-// Defined outside component so it's never recreated.
 const NAV_ITEMS = [
   { to: "/feed",        label: "Discover", icon: LayoutGrid },
   { to: "/friends",     label: "Friends",  icon: Users },
@@ -15,7 +13,6 @@ const NAV_ITEMS = [
   { to: "/profile",     label: "Profile",  icon: User },
 ];
 
-// ── Desktop dropdown link ──────────────────────────────────
 const DropdownLink = memo(function DropdownLink({ to, label, Icon, badge, active }) {
   return (
     <li>
@@ -41,7 +38,6 @@ const DropdownLink = memo(function DropdownLink({ to, label, Icon, badge, active
   );
 });
 
-// ── Mobile tab bar link ────────────────────────────────────
 const TabLink = memo(function TabLink({ to, label, Icon, badge, active }) {
   return (
     <Link
@@ -69,14 +65,12 @@ const TabLink = memo(function TabLink({ to, label, Icon, badge, active }) {
   );
 });
 
-// ── Main Navbar ────────────────────────────────────────────
 export default function Navbar() {
   const { user, setUser, theme, toggleTheme } = useAuth();
-  const navigate  = useNavigate();
-  const location  = useLocation();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [pendingCount, setPendingCount] = useState(0);
 
-  // Re-fetch pending count whenever route changes (or user changes)
   useEffect(() => {
     if (!user) { setPendingCount(0); return; }
     axiosInstance
@@ -91,7 +85,6 @@ export default function Navbar() {
     navigate("/login");
   }, [setUser, navigate]);
 
-  // Enrich NAV_ITEMS with live badge count — memo so it's stable
   const navItems = useMemo(
     () =>
       NAV_ITEMS.map((item) => ({
@@ -106,7 +99,6 @@ export default function Navbar() {
       <div className="bg-base-100/95 backdrop-blur-md border-b border-base-300 shadow-sm">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex h-14 items-center">
 
-          {/* Logo */}
           <Link
             to={user ? "/feed" : "/"}
             className="select-none group transition-opacity hover:opacity-80"
@@ -117,10 +109,8 @@ export default function Navbar() {
 
           <div className="flex-1" aria-hidden="true" />
 
-          {/* Right-side controls */}
           <div className="flex items-center gap-2">
 
-            {/* Theme toggle */}
             <button
               onClick={toggleTheme}
               className="btn btn-ghost btn-sm btn-circle hover:rotate-12 transition-transform"
@@ -133,7 +123,6 @@ export default function Navbar() {
 
             {user ? (
               <div className="dropdown dropdown-end">
-                {/* Avatar trigger */}
                 <div
                   tabIndex={0}
                   role="button"
@@ -161,13 +150,11 @@ export default function Navbar() {
                   </span>
                 </div>
 
-                {/* Dropdown menu */}
                 <div
                   tabIndex={0}
                   role="menu"
                   className="dropdown-content mt-2 w-60 bg-base-100 border border-base-300 rounded-2xl shadow-2xl overflow-hidden animate-fadeIn"
                 >
-                  {/* User header */}
                   <div className="px-4 pt-4 pb-3 bg-gradient-to-r from-primary/10 to-secondary/10 border-b border-base-300">
                     <div className="flex items-center gap-3">
                       <Avatar
@@ -186,7 +173,6 @@ export default function Navbar() {
                     </div>
                   </div>
 
-                  {/* Nav links */}
                   <ul className="p-2 space-y-0.5" role="none">
                     {navItems.map(({ to, label, icon: Icon, badgeCount }) => (
                       <DropdownLink
@@ -200,7 +186,6 @@ export default function Navbar() {
                     ))}
                   </ul>
 
-                  {/* Sign out */}
                   <div className="border-t border-base-300 p-2">
                     <button
                       onClick={handleLogout}
@@ -223,7 +208,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile bottom tab bar — authenticated only */}
       {user && (
         <nav
           className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-base-100/95 backdrop-blur-md border-t border-base-300 flex"

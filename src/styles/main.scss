@@ -1,14 +1,8 @@
-// Sass rule: @use must come before everything else.
-// Sass processes @use first, then PostCSS handles @tailwind.
-// Our unlayered custom classes still have higher cascade priority
-// than Tailwind's @layer base/components/utilities rules.
+@use 'base';
+@use 'animations';
+@use 'reveal';
+@use 'utilities';
 
-@use 'base';        // reset, scrollbar, focus-visible, skip link
-@use 'animations';  // keyframes + .animate-* classes
-@use 'reveal';      // scroll-reveal system
-@use 'utilities';   // blob, dot-grid, shimmer, swipe-card
-
-// Tailwind — processed by PostCSS after Sass
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

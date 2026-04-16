@@ -1,14 +1,9 @@
-// ── GPU-composited background blobs ───────────────────────
-// Promotes element to its own compositor layer so blur-3xl
-// doesn't cause scroll jank via CPU rasterization.
 .blob {
   will-change: transform;
   transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-// ── Dot-grid background ────────────────────────────────────
-// Subtle radial dots used on hero + CTA sections.
 .dot-grid {
   background-image: radial-gradient(
     circle,
@@ -18,8 +13,6 @@
   background-size: 28px 28px;
 }
 
-// ── Animated shimmer text ──────────────────────────────────
-// Applied to the hero headline gradient text.
 .text-shimmer {
   background: linear-gradient(
     90deg,
@@ -35,13 +28,11 @@
   animation: shimmer 4s linear infinite;
 }
 
-// ── Animated gradient background ──────────────────────────
 .bg-animated-gradient {
   background-size: 200% 200%;
   animation: gradientShift 6s ease infinite;
 }
 
-// ── Swipe card layout ──────────────────────────────────────
 .swipe-card {
   position: absolute;
   width: 100%;
@@ -52,7 +43,6 @@
   position: relative;
 }
 
-// ── Visually hidden (screen-reader only) ───────────────────
 .sr-only {
   position: absolute;
   width: 1px;

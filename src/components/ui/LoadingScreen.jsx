@@ -1,10 +1,6 @@
 import { memo } from "react";
 import { Loader2 } from "lucide-react";
 
-/**
- * Full-page loading state.
- * Uses role="status" + aria-live so screen readers announce it.
- */
 const LoadingScreen = memo(function LoadingScreen({
   message = "Loading…",
   minHeight = "calc(100vh - 56px)",
